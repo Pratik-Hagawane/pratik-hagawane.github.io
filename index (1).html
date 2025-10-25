@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pratik Hagawane - Cloud Solutions Architect | AWS Certified Professional | System Administrator specializing in AWS, Azure, and Microsoft 365 solutions">
+    <meta name="keywords" content="Cloud Architect, AWS Solutions Architect, Azure, System Administrator, DevOps, Cloud Migration, IT Infrastructure">
+    <meta name="author" content="Pratik Hagawane">
+    <title>Pratik Hagawane | Cloud Solutions Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --aws-orange: #FF9900;
+            --aws-dark: #232F3E;
+            --aws-light: #F9F9F9;
+            --aws-grey: #545B64;
+            --aws-accent: #ec7211;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #FF9900 0%, #ec7211 100%);
+            --gradient-2: linear-gradient(135deg, #232F3E 0%, #545B64 100%);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--aws-orange);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,153,0,0.1) 0%, transparent 70%);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--aws-dark);
+            border: 2px solid var(--aws-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--aws-dark);
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 2;
+            margin-bottom: 2rem;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-card {
+            padding: 2rem;
+            background: var(--aws-light);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--aws-orange);
+        }
+
+        .highlight-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--aws-dark);
+        }
+
+        .highlight-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            width: calc(50% - 40px);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--aws-orange);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: var(--shadow-md);
+            top: 2rem;
+        }
+
+        .job-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--aws-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .company {
+            color: var(--aws-orange);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .duration {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .job-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .job-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: var(--aws-light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--aws-dark);
+            font-weight: 500;
+        }
+
+        /* Education & Certifications */
+        .education {
+            background: white;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .education-card {
+            background: var(--aws-light);
+            padding: 2rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--aws-orange);
+        }
+
+        .cert-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .education-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--aws-dark);
+        }
+
+        .education-card .institution {
+            color: var(--aws-orange);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .period {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-list {
+            margin-top: 2rem;
+        }
+
+        .cert-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--aws-orange);
+            transition: all 0.3s ease;
+        }
+
+        .cert-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cert-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--aws-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-item .issuer {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: linear-gradient(135deg, #232F3E 0%, #414A59 100%);
+            color: white;
+        }
+
+        .skills .section-title {
+            color: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--aws-orange);
+        }
+
+        .skill-category h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--aws-orange);
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: var(--aws-orange);
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: var(--aws-light);
+            padding: 2rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-dark);
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--aws-orange);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--aws-dark);
+        }
+
+        .contact-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--aws-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--aws-dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero .description {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transition: left 0.3s ease;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: auto !important;
+            }
+
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(0);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+
+            .highlights,
+            .education-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="logo">PH</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="nav-menu">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+                <li><a href="#education" onclick="closeMenu()">Education</a></li>
+                <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-image">PH</div>
+                <h1>Pratik Hagawane</h1>
+                <p class="subtitle">Cloud Solutions Architect | AWS Certified</p>
+                <p class="description">
+                    Driving Digital Transformation through Scalable Cloud Solutions & Reliable IT Infrastructure
+                </p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                    <a href="#experience" class="btn btn-secondary">View Work</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content fade-in">
+                <p class="about-text">
+                    As a <strong>Cloud Solutions Architect</strong> at GNR Solution Pvt. Ltd., I specialize in designing and implementing secure, scalable, and cost-effective cloud architectures tailored to meet business objectives. With expertise in <strong>AWS, Microsoft Azure, and Microsoft 365</strong>, I help organizations transform their IT infrastructure and accelerate their cloud journey.
+                </p>
+                <p class="about-text">
+                    My passion lies in bridging the gap between business requirements and technical solutions, ensuring seamless cloud adoption while maintaining security, compliance, and operational excellence. With over <strong>4+ years of experience</strong> in IT support and cloud infrastructure, I bring a comprehensive understanding of both legacy systems and modern cloud technologies.
+                </p>
+            </div>
+            <div class="highlights fade-in">
+                <div class="highlight-card">
+                    <div class="highlight-icon">☁️</div>
+                    <h3>Cloud Expertise</h3>
+                    <p>AWS & Azure certified with hands-on experience in cloud architecture, migration, and optimization</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🎯</div>
+                    <h3>Client-Focused</h3>
+                    <p>Direct engagement with customers to understand requirements and deliver tailored solutions</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🔒</div>
+                    <h3>Security First</h3>
+                    <p>Implementing best practices for cloud security, compliance, and identity management</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">⚡</div>
+                    <h3>DevOps & Automation</h3>
+                    <p>Building CI/CD pipelines and infrastructure as code for efficient operations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="job-title">Cloud Solutions Architect</h3>
+                        <p class="company">GNR Solution Pvt Ltd</p>
+                        <p class="duration">August 2024 - Present (1 year 3 months)</p>
+                        <p class="job-description">
+                            Design and implement secure, scalable, and cost-effective cloud architectures tailored to client needs. Collaborate directly with customers to understand business objectives and deliver end-to-end solutions leveraging Microsoft 365, Azure, and AWS platforms.
+                        </p>
+                        <ul class="job-description" style="margin-left: 1.5rem;">
+                            <li>Engage with customers to analyze requirements and architect customized cloud solutions</li>
+                            <li>Design and deploy Microsoft Azure and AWS infrastructures including compute, storage, and networking</li>
+                            <li>Plan and execute cloud migration, modernization, and hybrid architecture projects</li>
+                            <li>Implement Microsoft 365 services (Exchange Online, SharePoint, Teams, Intune, OneDrive)</li>
+                            <li>Establish security best practices and compliance frameworks (Azure AD, MFA, Conditional Access)</li>
+                            <li>Develop DevOps pipelines and automation using Terraform, CI/CD, and PowerShell</li>
+                            <li>Conduct customer training sessions, technical demos, and documentation</li>
+                        </ul>
+                        <div class="job-skills">
+                            <span class="skill-tag">Microsoft Azure</span>
+                            <span class="skill-tag">AWS Cloud Solutions</span>
+                            <span class="skill-tag">Microsoft 365</span>
+                            <span class="skill-tag">Terraform</span>
+                            <span class="skill-tag">DevOps</span>
+                            <span class="skill-tag">Cloud Migration</span>
+                            <span class="skill-tag">PowerShell</span>
+                            <span class="skill-tag">Azure AD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="job-title">Technical Support Engineer</h3>
+                        <p class="company">GNR Solution Pvt Ltd</p>
+                        <p class="duration">July 2022 - August 2024 (2 years 2 months)</p>
+                        <p class="job-description">
+                            Provided advanced technical support and system administration for enterprise clients. Ensured high service uptime, compliance, and user satisfaction through efficient troubleshooting and proactive maintenance.
+                        </p>
+                        <ul class="job-description" style="margin-left: 1.5rem;">
+                            <li>Delivered Level 1 & 2 IT support for desktops, networks, and applications</li>
+                            <li>Managed Active Directory, Group Policy, and user access controls</li>
+                            <li>Supported email systems, antivirus solutions, and VPN configurations</li>
+                            <li>Led desktop imaging, deployment, and patch management via SCCM</li>
+                            <li>Monitored performance and applied proactive fixes to minimize downtime</li>
+                            <li>Created SOPs and internal knowledge base articles</li>
+                        </ul>
+                        <div class="job-skills">
+                            <span class="skill-tag">Windows Server</span>
+                            <span class="skill-tag">Active Directory</span>
+                            <span class="skill-tag">Technical Support</span>
+                            <span class="skill-tag">SCCM</span>
+                            <span class="skill-tag">Group Policy</span>
+                            <span class="skill-tag">VPN</span>
+                            <span class="skill-tag">Troubleshooting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="job-title">Desktop Support Engineer</h3>
+                        <p class="company">GNR Solution Pvt Ltd</p>
+                        <p class="duration">March 2021 - July 2022 (1 year 5 months)</p>
+                        <p class="job-description">
+                            Provided end-user support and ensured reliable operation of IT systems across departments. Developed strong foundation in system maintenance, networking, and customer service.
+                        </p>
+                        <ul class="job-description" style="margin-left: 1.5rem;">
+                            <li>Installed, configured, and maintained desktops, laptops, and printers</li>
+                            <li>Handled hardware/software troubleshooting and preventive maintenance</li>
+                            <li>Managed Windows OS, MS Office, and basic network configurations</li>
+                            <li>Supported LAN/WAN setup and ensured system connectivity</li>
+                            <li>Maintained IT inventory and assisted in hardware provisioning</li>
+                        </ul>
+                        <div class="job-skills">
+                            <span class="skill-tag">Windows Administration</span>
+                            <span class="skill-tag">Technical Assistance</span>
+                            <span class="skill-tag">Hardware Support</span>
+                            <span class="skill-tag">Desktop Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section class="education" id="education">
+        <div class="container">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="education-grid fade-in">
+                <div class="education-card">
+                    <div class="cert-icon">🎓</div>
+                    <h3>Bachelor's Degree</h3>
+                    <p class="institution">Siddhant College Of Engineering</p>
+                    <p class="period">June 2019 - June 2024</p>
+                    <p style="color: var(--text-light); margin-top: 0.5rem;">
+                        Information Technology<br>
+                        <strong>Grade: 7.58/10</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="cert-list fade-in" style="max-width: 900px; margin: 3rem auto 0;">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; margin-bottom: 2rem; color: var(--aws-dark); text-align: center;">
+                    🏆 AWS Certifications
+                </h3>
+                <div class="cert-item">
+                    <h4>AWS Partner: Generative AI Essentials</h4>
+                    <p class="issuer">Amazon Web Services (AWS) - Issued September 2025</p>
+                </div>
+                <div class="cert-item">
+                    <h4>AWS Partner: Generative AI Technical</h4>
+                    <p class="issuer">Amazon Web Services (AWS) - Issued September 2025</p>
+                </div>
+                <div class="cert-item">
+                    <h4>AWS Certified Solutions Architect – Associate</h4>
+                    <p class="issuer">Amazon Web Services Training and Certification</p>
+                </div>
+                <div class="cert-item">
+                    <h4>AWS Certified Cloud Practitioner</h4>
+                    <p class="issuer">Amazon Web Services Training and Certification</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid fade-in">
+                <div class="skill-category">
+                    <h3>☁️ Cloud Platforms</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">AWS (EC2, S3, VPC, IAM, CloudWatch, Lambda)</span>
+                        <span class="skill-item">Microsoft Azure</span>
+                        <span class="skill-item">Cloud Migration</span>
+                        <span class="skill-item">Hybrid Cloud</span>
+                        <span class="skill-item">Cloud Architecture</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🔧 Microsoft Technologies</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Microsoft 365 (M365)</span>
+                        <span class="skill-item">Azure Active Directory</span>
+                        <span class="skill-item">Exchange Online</span>
+                        <span class="skill-item">SharePoint</span>
+                        <span class="skill-item">Microsoft Teams</span>
+                        <span class="skill-item">Intune</span>
+                        <span class="skill-item">OneDrive</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>⚙️ DevOps & Automation</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Terraform</span>
+                        <span class="skill-item">CI/CD Pipelines</span>
+                        <span class="skill-item">PowerShell</span>
+                        <span class="skill-item">Infrastructure as Code</span>
+                        <span class="skill-item">AWS CloudFormation</span>
+                        <span class="skill-item">Automation Scripts</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🖥️ System Administration</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Windows Server</span>
+                        <span class="skill-item">Linux Administration</span>
+                        <span class="skill-item">Active Directory</span>
+                        <span class="skill-item">Group Policy</span>
+                        <span class="skill-item">SCCM</span>
+                        <span class="skill-item">DNS & DHCP</span>
+                        <span class="skill-item">Windows Administration</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🔒 Security & Compliance</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">IAM (Identity & Access Management)</span>
+                        <span class="skill-item">MFA</span>
+                        <span class="skill-item">Conditional Access</span>
+                        <span class="skill-item">Firewall Management</span>
+                        <span class="skill-item">VPN Configuration</span>
+                        <span class="skill-item">Security Best Practices</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🚀 Emerging Technologies</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Generative AI</span>
+                        <span class="skill-item">AWS AI Services</span>
+                        <span class="skill-item">Machine Learning Basics</span>
+                        <span class="skill-item">AI Integration</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💼 Professional Skills</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Customer Engagement</span>
+                        <span class="skill-item">Technical Training</span>
+                        <span class="skill-item">Solution Architecture</span>
+                        <span class="skill-item">Technical Documentation</span>
+                        <span class="skill-item">Troubleshooting</span>
+                        <span class="skill-item">Project Management</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🌐 Networking</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">LAN/WAN</span>
+                        <span class="skill-item">VPC Configuration</span>
+                        <span class="skill-item">Network Security</span>
+                        <span class="skill-item">TCP/IP</span>
+                        <span class="skill-item">Load Balancing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content fade-in">
+                <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 2rem;">
+                    I'm always open to discussing cloud architecture projects, collaboration opportunities, or just connecting with fellow tech enthusiasts. Feel free to reach out!
+                </p>
+                <div class="contact-info">
+                    <a href="mailto:pratikhagawane@outlook.com" class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>pratikhagawane@outlook.com</p>
+                    </a>
+                    <a href="tel:+917066752231" class="contact-card">
+                        <div class="contact-icon">📱</div>
+                        <h3>Mobile</h3>
+                        <p>+91 7066752231<br>+91 8329861166</p>
+                    </a>
+                    <a href="https://www.linkedin.com/in/pratik-hagawane-9817b51a9" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <div class="contact-icon">💼</div>
+                        <h3>LinkedIn</h3>
+                        <p>Connect on LinkedIn</p>
+                    </a>
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>Location</h3>
+                        <p>Pune, Maharashtra, India</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/pratik-hagawane-9817b51a9" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+                        💼
+                    </a>
+                    <a href="mailto:pratikhagawane@outlook.com" class="social-link" title="Email">
+                        ✉️
+                    </a>
+                    <a href="tel:+917066752231" class="social-link" title="Phone">
+                        📞
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Pratik Hagawane. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Cloud Solutions Architect | AWS Certified | Driving Digital Transformation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.remove('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Prevent context menu and text selection on mobile
+        if ('ontouchstart' in window) {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+        }
+    </script>
+</body>
+</html>
